@@ -1,4 +1,4 @@
-import { personalInfo, academy } from './data/portfolioData'
+import { personalInfo, heroContent, academy } from './data/portfolioData'
 
 export default function App() {
   return (
@@ -10,8 +10,11 @@ export default function App() {
         <p className="text-xl text-[#ff2a2a] font-medium">
           {personalInfo.title}
         </p>
-        <p className="text-gray-400">
-          {personalInfo.tagline}
+        <p className="text-gray-300">
+          {personalInfo.summary}
+        </p>
+        <p className="text-sm text-gray-500">
+          {heroContent.subtitle}
         </p>
       </div>
 
