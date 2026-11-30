@@ -1,34 +1,27 @@
-import { personalInfo, heroContent, academy } from './data/portfolioData'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Process from './components/Process'
+import Projects from './components/Projects'
+import Experience from './components/Experience'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-6">
-      <div className="text-center space-y-4 max-w-xl">
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white">
-          {personalInfo.name}
-        </h1>
-        <p className="text-xl text-[#ff2a2a] font-medium">
-          {personalInfo.title}
-        </p>
-        <p className="text-gray-300">
-          {personalInfo.summary}
-        </p>
-        <p className="text-sm text-gray-500">
-          {heroContent.subtitle}
-        </p>
-      </div>
-
-      <footer className="mt-12 text-sm text-gray-500">
-        Trained at{' '}
-        <a
-          href={academy.url}
-          target="_blank"
-          rel="noreferrer"
-          className="text-gray-400 hover:text-[#ff2a2a] transition-colors underline"
-        >
-          {academy.name}
-        </a>
-      </footer>
-    </main>
+    <div className="min-h-screen bg-black text-white selection:bg-[#ff2a2a] selection:text-white">
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Process />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   )
 }
