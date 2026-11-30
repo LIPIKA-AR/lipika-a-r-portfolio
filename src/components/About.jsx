@@ -1,3 +1,4 @@
+import profileImg from '../assets/about/profile.png'
 import { aboutContent, personalInfo, education } from '../data/portfolioData'
 
 export default function About() {
@@ -15,19 +16,23 @@ export default function About() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Visual Avatar / Profile Card */}
+          {/* Visual Profile Card */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative group">
               <div className="absolute -inset-2 bg-gradient-to-r from-[#ff2a2a] to-orange-500 rounded-3xl blur-lg opacity-25 group-hover:opacity-40 transition duration-500" />
-              <div className="relative w-72 h-88 sm:w-80 sm:h-96 rounded-2xl bg-neutral-100 border-2 border-neutral-200 overflow-hidden flex flex-col items-center justify-center p-6 shadow-xl text-center">
-                <div className="w-28 h-28 rounded-full bg-[#ff2a2a]/10 border-2 border-[#ff2a2a] flex items-center justify-center text-3xl font-black text-[#ff2a2a] mb-4">
-                  {personalInfo.name.charAt(0)}
+              <div className="relative w-72 sm:w-80 rounded-2xl bg-neutral-100 border-2 border-neutral-200 overflow-hidden flex flex-col items-center justify-center p-6 shadow-xl text-center">
+                <div className="w-36 h-36 rounded-full overflow-hidden border-3 border-[#ff2a2a] mb-4 shadow-md bg-neutral-200">
+                  <img
+                    src={profileImg}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <h3 className="text-xl font-bold text-black">{personalInfo.name}</h3>
                 <p className="text-sm font-semibold text-[#ff2a2a] mt-1">{personalInfo.title}</p>
-                <p className="text-xs text-neutral-500 mt-2">{personalInfo.location}</p>
+                <p className="text-xs text-neutral-500 mt-1">{personalInfo.location}</p>
 
-                <div className="mt-6 pt-6 border-t border-neutral-200 w-full text-left">
+                <div className="mt-5 pt-5 border-t border-neutral-200 w-full text-left">
                   <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Education</p>
                   <p className="text-xs font-bold text-neutral-800 mt-1">{education.degree}</p>
                   <p className="text-xs text-neutral-600">{education.institution}</p>
