@@ -1,32 +1,43 @@
-import { technicalSkills, softSkillsList } from '../data/portfolioData'
+import { motion } from 'framer-motion'
+import { technicalSkills } from '../data/portfolioData'
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-[#0a0a0a] text-white relative">
+    <section id="skills" className="py-24 bg-[#0a0a0a] text-white relative border-t border-neutral-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
           <span className="text-xs font-bold tracking-widest text-[#ff2a2a] uppercase">
-            Technical & Professional Arsenal
+            Technical Arsenal
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-2">
-            Skills & Expertise
+            Technical Skills
           </h2>
           <p className="text-sm sm:text-base text-neutral-400 mt-3">
-            A comprehensive overview of the programming languages, analytics tools, and interpersonal abilities I bring to the table.
+            A comprehensive overview of programming languages, analytics methodologies, and modern developer tools.
           </p>
-        </div>
+        </motion.div>
 
         {/* Technical Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {technicalSkills.categories.map((category) => (
-            <div
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {technicalSkills.categories.map((category, idx) => (
+            <motion.div
               key={category.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="p-6 rounded-2xl bg-neutral-900/80 border border-neutral-800 hover:border-[#ff2a2a]/50 transition-all group"
             >
               <h3 className="text-lg font-bold text-white group-hover:text-[#ff2a2a] transition-colors mb-4 flex items-center justify-between">
                 <span>{category.title}</span>
-                <span className="w-2 h-2 rounded-full bg-[#ff2a2a]/50 group-hover:bg-[#ff2a2a]" />
+                <span className="w-2 h-2 rounded-full bg-[#ff2a2a]/50 group-hover:bg-[#ff2a2a] transition-colors" />
               </h3>
               <ul className="space-y-2.5">
                 {category.skills.map((skill) => (
@@ -39,27 +50,8 @@ export default function Skills() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
-        </div>
-
-        {/* Soft Skills Section */}
-        <div>
-          <h3 className="text-xl font-bold text-white text-center mb-8">
-            Interpersonal & Soft Skills
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {softSkillsList.map((soft) => (
-              <div
-                key={soft.name}
-                className="p-6 rounded-2xl bg-black border border-neutral-800 hover:border-neutral-700 transition-all"
-              >
-                <div className="text-3xl mb-3">{soft.icon}</div>
-                <h4 className="text-base font-bold text-white mb-2">{soft.name}</h4>
-                <p className="text-xs text-neutral-400 leading-relaxed">{soft.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

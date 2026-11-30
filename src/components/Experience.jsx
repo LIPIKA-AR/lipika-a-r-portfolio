@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { internshipsList, education } from '../data/portfolioData'
 
 export default function Experience() {
@@ -5,23 +6,35 @@ export default function Experience() {
     <section className="py-24 bg-[#0a0a0a] text-white relative border-t border-neutral-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-2xl mx-auto mb-16"
+        >
           <span className="text-xs font-bold tracking-widest text-[#ff2a2a] uppercase">
             Trajectory
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-2">
             Experience & Education
           </h2>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Internship Card */}
-          <div className="p-8 rounded-2xl bg-black border border-neutral-800">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="p-8 rounded-2xl bg-black border border-neutral-800 hover:border-neutral-700 transition-all"
+          >
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs font-bold text-[#ff2a2a] uppercase tracking-wider">
                 Internship
               </span>
-              <span className="text-xs text-neutral-500 font-medium">
+              <span className="text-xs text-neutral-400 font-medium">
                 {internshipsList[0]?.duration}
               </span>
             </div>
@@ -66,16 +79,22 @@ export default function Experience() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Education Card */}
-          <div className="p-8 rounded-2xl bg-black border border-neutral-800 flex flex-col justify-between">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="p-8 rounded-2xl bg-black border border-neutral-800 hover:border-neutral-700 transition-all flex flex-col justify-between"
+          >
             <div>
               <div className="flex items-center justify-between mb-4">
                 <span className="text-xs font-bold text-[#ff2a2a] uppercase tracking-wider">
                   Degree
                 </span>
-                <span className="text-xs text-neutral-500 font-medium">
+                <span className="text-xs text-neutral-400 font-medium">
                   {education.cgpa}
                 </span>
               </div>
@@ -87,7 +106,7 @@ export default function Experience() {
                 {education.institution}
               </p>
               <p className="text-xs text-neutral-400 leading-relaxed">
-                Focused on data structures, database management systems, big data analytics, and software engineering principles.
+                Comprehensive training in data structures, database management systems, algorithms, and software development.
               </p>
             </div>
 
@@ -95,7 +114,7 @@ export default function Experience() {
               <span>Graduation Year</span>
               <span className="font-bold text-neutral-300">{education.graduation}</span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
