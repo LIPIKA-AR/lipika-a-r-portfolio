@@ -84,31 +84,31 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Visual Poster Column (shows whole face without cropping or zooming) */}
+          {/* Right Visual Column (shows whole face clearly without cropping or zooming) */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="relative w-full max-w-xs sm:max-w-sm md:max-w-md aspect-[4/5] rounded-3xl p-3 bg-gradient-to-tr from-[#ff2a2a]/20 via-neutral-900/60 to-transparent border border-neutral-800 shadow-2xl flex items-center justify-center overflow-hidden group"
+              className="relative w-full max-w-md lg:max-w-lg rounded-3xl p-3 bg-gradient-to-tr from-[#ff2a2a]/20 via-neutral-900/60 to-black border border-neutral-800 shadow-2xl flex flex-col items-center justify-center overflow-hidden group"
             >
-              {/* Subtle shade gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 pointer-events-none" />
+              {/* Light left-to-right shade overlay to blend smoothly into background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none rounded-3xl z-10" />
 
               <img
                 src={profileImg}
                 alt={`${personalInfo.name} - ${personalInfo.title}`}
-                className="w-full h-full object-contain relative z-0 drop-shadow-2xl transition-transform duration-500 group-hover:scale-102"
+                className="w-full h-auto max-h-[380px] object-contain rounded-2xl relative z-0 drop-shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
+                onError={(e) => {
+                  e.currentTarget.src = '/profile.png'
+                }}
               />
 
-              {/* Bottom floating badge */}
-              <div className="absolute bottom-5 left-5 right-5 z-20 px-4 py-2.5 rounded-2xl bg-[#0a0a0a]/90 backdrop-blur-md border border-neutral-800 flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-bold text-white tracking-wide">{personalInfo.name}</p>
-                  <p className="text-[11px] font-semibold text-[#ff2a2a]">{personalInfo.title}</p>
-                </div>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              {/* Status footer pill */}
+              <div className="mt-3 w-full px-4 py-2 rounded-xl bg-neutral-950/80 border border-neutral-800/80 flex items-center justify-between text-xs relative z-20">
+                <span className="text-white font-medium">{personalInfo.name}</span>
+                <span className="text-[#ff2a2a] font-semibold">{personalInfo.title}</span>
               </div>
             </motion.div>
           </div>

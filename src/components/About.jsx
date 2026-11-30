@@ -61,7 +61,10 @@ export default function About() {
                     <img
                       src={profileImg}
                       alt={`${personalInfo.name} - ID Badge Portrait`}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
+                      onError={(e) => {
+                        e.currentTarget.src = '/profile.png'
+                      }}
                     />
                   </div>
 
