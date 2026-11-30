@@ -60,7 +60,7 @@ export default function About() {
                   <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-[#ff2a2a] shadow-md bg-neutral-200 mt-2">
                     <img
                       src={profileImg}
-                      alt={`${personalInfo.name} - ID Badge Portrait`}
+                      alt="Lipika A R — Data Analyst, TAP Academy student"
                       className="w-full h-full object-cover object-top"
                       onError={(e) => {
                         e.currentTarget.src = '/profile.png'
