@@ -2,8 +2,8 @@ import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
-import Skills from './components/Skills'
-import Process from './components/Process'
+import TechnicalSkills from './components/Skills'
+import Services from './components/Services'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Contact from './components/Contact'
@@ -17,8 +17,8 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Process />
+        <TechnicalSkills />
+        <Services />
         <Projects />
         <Experience />
         <Contact />
